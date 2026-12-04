@@ -25,16 +25,20 @@
         <p class="lead">Training a PyTorch model on the PathMNIST benchmark.</p>
       </header>
         <section class="case-section">
-          <h2>Project</h2>
-          <p>I used PathMNIST to classify images across nine tissue categories.</p>
+          <h2>Research question</h2>
+          <p>How well can a convolutional neural network distinguish nine tissue categories in the PathMNIST image benchmark? I used this coursework project to work through a multiclass image classification problem in PyTorch.</p>
         </section>
         <section class="case-section">
           <h2>My contribution</h2>
-          <p>I trained a convolutional neural network using PyTorch and evaluated its performance on held-out benchmark images.</p>
+          <p>I trained a convolutional model on labeled tissue images and evaluated its predictions on held-out benchmark images. A convolutional network can learn spatial patterns such as texture and local structure directly from the image pixels.</p>
         </section>
         <section class="case-section">
           <h2>Result</h2>
-          <p>The model achieved a test AUC of 0.922 on this coursework benchmark.</p>
+          <p>The model achieved a test AUC of 0.922 on the PathMNIST benchmark. This score summarises performance across the benchmark classes. Reviewing errors by tissue category would help identify which classes the network has the most difficulty distinguishing.</p>
+        </section>
+        <section class="case-section">
+          <h2>What I would test next</h2>
+          <p>For a deployment-oriented follow-up, I would evaluate the model on images from an independent source. Differences in image preparation or acquisition could change what the model sees and how well its predictions transfer.</p>
         </section>
     </div>
   </main>

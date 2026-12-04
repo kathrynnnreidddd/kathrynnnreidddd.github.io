@@ -25,12 +25,20 @@
         <p class="lead">Classifying acoustic recordings and examining validation across patients.</p>
       </header>
         <section class="case-section">
-          <h2>Project</h2>
-          <p>For a clinical AI course, I used acoustic features from 195 recordings to study voice classification in Parkinson’s disease.</p>
+          <h2>Research question</h2>
+          <p>Can acoustic features extracted from a voice recording distinguish recordings from people with Parkinson’s disease and comparison participants? I explored this question in a clinical AI course using a dataset of 195 recordings and 22 acoustic features.</p>
         </section>
         <section class="case-section">
           <h2>My contribution</h2>
-          <p>I tuned a support vector machine with a radial basis function kernel. I examined how repeated recordings from the same person affect validation and what that means for performance on a new patient.</p>
+          <p>I built and tuned a support vector machine with a radial basis function kernel. The selected model used C = 100 and gamma = 0.1. I assessed how well the model distinguished the two classes using ROC-AUC, alongside sensitivity and specificity to understand the errors at a selected classification threshold.</p>
+        </section>
+        <section class="case-section">
+          <h2>Results</h2>
+          <p>In my coursework evaluation, the model achieved a ROC-AUC of 0.96, accuracy of 0.94, sensitivity of 0.97, and specificity of 0.83. These figures describe that evaluation on the voice dataset.</p>
+        </section>
+        <section class="case-section">
+          <h2>Validation lesson</h2>
+          <p>The dataset includes repeated recordings from the same person. If recordings from one person occur in both training and evaluation sets, the model may benefit from similarities specific to that person. To estimate performance for new patients, I would split by participant so all recordings from one person stay together.</p>
         </section>
     </div>
   </main>
