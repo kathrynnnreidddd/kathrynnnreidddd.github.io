@@ -1,0 +1,115 @@
+/* Start here to change the palette and width. */
+:root {
+  color-scheme: dark;
+  --background: #171b21;
+  --surface: #20262e;
+  --text: #f4f0eb;
+  --muted: #c1c9d2;
+  --accent: #a8dcca;
+  --line: #414b56;
+  --page-width: 68rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1.05rem/1.65 system-ui, sans-serif;
+}
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+.site-header, main {
+  width: min(var(--page-width), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.site-header, nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.site-header {
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.name { font-weight: 700; color: var(--text); text-decoration: none; }
+
+section {
+  padding: clamp(2.5rem, 6vw, 5rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+}
+
+.intro > div { flex: 1 1 24rem; min-width: 0; }
+
+.portrait {
+  width: min(100%, 18rem);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0.65rem;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 { font-size: clamp(3rem, 8vw, 6rem); letter-spacing: -0.045em; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: 1.55rem; }
+
+p { max-width: 58ch; color: var(--muted); }
+.lead { font-size: clamp(1.15rem, 3vw, 1.6rem); color: var(--text); }
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 0.65rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.3rem;
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+article {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+article p:first-child { margin-top: 0; }
+article p:last-child { margin-bottom: 0; }
+#contact a + a { margin-inline-start: 1rem; }

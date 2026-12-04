@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kathryn Reid’s projects in clinical data science, neuroscience, and machine learning.">
+  <title>Projects | Kathryn Elizabeth Reid</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .project-library {
+      --ink: #183738;
+      --rule: #b7c4bd;
+      --category-width: 23%;
+      padding: clamp(1.25rem, 4vw, 3.25rem);
+      margin: 2rem 0;
+      background: #f7f8f2;
+      color: var(--ink);
+      color-scheme: light;
+    }
+
+    .project-library h1 { font-size: clamp(2.75rem, 6vw, 4.8rem); }
+    .project-library p { color: var(--ink); max-width: 68ch; }
+    .project-library details { border-top: 1px solid var(--rule); padding: 1.2rem 0; }
+    .project-library details:last-child { border-bottom: 1px solid var(--rule); }
+    .project-library summary {
+      display: grid;
+      grid-template-columns: var(--category-width) minmax(0, 1fr) 1.5rem;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .project-library summary::-webkit-details-marker { display: none; }
+    .project-library summary:focus-visible { outline: 3px solid #9a511c; outline-offset: 4px; }
+    .project-library summary::after { content: "+"; text-align: center; font-size: 1.4rem; }
+    .project-library details[open] summary::after { content: "−"; }
+    .project-library .project-category {
+      font: 700 0.875rem/1.4 ui-monospace, monospace;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .project-library .project-title { font: 400 clamp(1.5rem, 3.7vw, 2.65rem)/1.12 Georgia, serif; }
+    .project-library .project-copy { margin-inline-start: calc(var(--category-width) + 1rem); }
+    .project-library .project-copy p:last-child { margin-bottom: 0; }
+    .project-library details:target { scroll-margin-top: 1rem; }
+
+    @media (max-width: 42rem) {
+      .project-library summary { grid-template-columns: minmax(0, 1fr) 1.5rem; }
+      .project-library .project-category { grid-column: 1 / -1; }
+      .project-library .project-copy { margin-inline-start: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="name" href="index.html">Kathryn Reid</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#about">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-library" aria-labelledby="project-heading">
+      <h1 id="project-heading">Projects</h1>
+      <p>Explore my clinical research and data science coursework. Select a project to read more.</p>
+      <details id="cognitive-testing">
+        <summary><span class="project-category">Neuropsychology</span><span class="project-title">Language history and cognitive testing</span></summary>
+        <div class="project-copy">
+          <p>At the UCSF Memory and Aging Center, I studied whether a history of language difficulties helps explain differences in cognitive test performance beyond age, education, and sex.</p>
+          <p>Using data from 456 cognitively normal adults, I compared regression models with and without language history and evaluated them with 10-fold cross-validation. I submitted this work as a first-author abstract to the 2027 Cognitive Neuroscience Society meeting.</p>
+        </div>
+      </details>
+      <details id="mri-eeg">
+        <summary><span class="project-category">Multimodal research</span><span class="project-title">MRI and EEG after cardiac arrest</span></summary>
+        <div class="project-copy">
+          <p>I linked 391 MRI profiles to clinical records and checked which EEG features were available. Of 341 records with an EEG coded as performed, 247 documented both reactivity and burst suppression.</p>
+          <p>I used principal component analysis and clustering to describe regional MRI patterns, then compared discharge outcomes across those patterns within EEG subgroups. The analysis is ongoing.</p>
+        </div>
+      </details>
+      <details id="cardiomyopathy">
+        <summary><span class="project-category">Clinical data</span><span class="project-title">Cardiomyopathy registry</span></summary>
+        <div class="project-copy">
+          <p>At the UCSF Cardiovascular Genetics Center, I review clinical charts and enter patient information into REDCap for a research registry of approximately 400 patients with cardiomyopathy.</p>
+        </div>
+      </details>
+      <details id="parkinsons-voice">
+        <summary><span class="project-category">Machine learning</span><span class="project-title">Learning from Parkinson’s voice recordings</span></summary>
+        <div class="project-copy">
+          <p>For a clinical AI course, I tuned a support vector machine on acoustic features from 195 recordings. I examined how repeated recordings from the same person affect validation and what that means for performance on a new patient.</p>
+        </div>
+      </details>
+      <details id="pathology-images">
+        <summary><span class="project-category">Deep learning</span><span class="project-title">Classifying pathology images</span></summary>
+        <div class="project-copy">
+          <p>I trained a convolutional neural network in PyTorch to classify nine tissue categories in PathMNIST. The model achieved a test AUC of 0.922 on this coursework benchmark.</p>
+        </div>
+      </details>
+      <details id="longitudinal-modeling">
+        <summary><span class="project-category">Biostatistics</span><span class="project-title">Modeling repeated clinical measurements</span></summary>
+        <div class="project-copy">
+          <p>In longitudinal data analysis coursework, I used generalized estimating equations with Osteoarthritis Initiative data and mixed-effects models with Heart and Estrogen/progestin Replacement Study data. Both analyses required accounting for the correlation between measurements from the same participant.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script>
+    function openLinkedProject() {
+      const project = document.getElementById(window.location.hash.slice(1));
+      if (project instanceof HTMLDetailsElement) {
+        project.open = true;
+      }
+    }
+
+    openLinkedProject();
+    window.addEventListener("hashchange", openLinkedProject);
+  </script>
+</body>
+</html>
